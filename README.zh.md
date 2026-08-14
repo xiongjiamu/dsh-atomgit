@@ -14,19 +14,27 @@ AtomGit 插件 bundle,让 DeepSeek Harness(dsh)用户开箱即用地通过 AtomG
 
 ## 安装
 
-前置要求:
+前置要求——**一步鉴权,三个模块通用**:
 
 ```sh
-# 1) ag(AtomGit CLI)
+# 只需装好 ag 并登录一次:
+# `ag auth login` 会把 AtomGit PAT 存到 ~/.config/ag-cli/token.json。
 npm install -g @hust-open-atom-club/atomgit-cli
-ag auth login                                  # OAuth 登录,令牌存 ~/.config/ag-cli/token.json
-
-# 2) GitCode 访问令牌(PAT)——与 `ag auth login` 获取的 OAuth 令牌是同一个东西。
-#    可通过 `ag auth login` 获得(存于 ~/.config/ag-cli/token.json),或在 GitCode
-#    「个人设置 → 访问令牌」手动创建;把该 PAT 写入 dsh 运行目录的 .env,
-#    平台托管的 MCP 端点通过 `Authorization: Bearer <PAT>` 请求头使用它。
-echo 'GITCODE_TOKEN=你的PAT' >> .env
+ag auth login
 ```
+
+仅此而已。MCP 端点与技能都不需要再单独配置令牌。
+
+## 统一鉴权
+
+三个模块共用**同一个 AtomGit PAT**——与 `ag auth login` 获取的 OAuth 令牌是同一个东西:
+
+| 模块 | 鉴权方式 |
+| --- | --- |
+| `ag` CLI / 技能 | 直接读取 `~/.config/ag-cli/token.json` |
+| MCP 端点(`mcp__gitcode__*`) | 插件的 `atomgitAuth` 服务从同一份 ag 凭据文件解析令牌,并以 `Authorization: Bearer <PAT>` 发送;无需用户额外设置 |
+
+可选覆盖:想用别的令牌(例如在 GitCode「个人设置 → 访问令牌」手动创建的 PAT),在 dsh 运行目录的 `.env` 里设置 `GITCODE_TOKEN` 即可——ag 凭据文件缺失时插件会回退到它。
 
 安装 bundle(在包含本目录的目录下执行):
 
@@ -57,12 +65,13 @@ patch 按行整体替换 `config`,用户在 profile `cordis.patch.yml` 或 `--pa
 
 # 换一个端点(如自建 MCP server):
 - id: mcp-gitcode
+  inject: [atomgitAuth]
   config:
     serverName: gitcode
     transport: streamable-http
     url: https://your-host/mcp
     headers:
-      Authorization: !!js '`Bearer ${process.env.GITCODE_TOKEN ?? ""}`'
+      Authorization: !!js '`Bearer ${ctx.atomgitAuth.token ?? ""}`'
 ```
 
 ## 技能同步

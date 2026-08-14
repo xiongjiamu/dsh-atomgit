@@ -14,20 +14,27 @@ Built-in skills (vendored from the atomgit-skills upstream): `atomgit-plan-issue
 
 ## Installation
 
-Prerequisites:
+Prerequisites — **one authentication step covers all three modules**:
 
 ```sh
-# 1) ag (AtomGit CLI)
+# The only setup needed: install ag and log in once.
+# `ag auth login` stores the AtomGit PAT at ~/.config/ag-cli/token.json.
 npm install -g @hust-open-atom-club/atomgit-cli
-ag auth login                                  # OAuth login; token stored at ~/.config/ag-cli/token.json
-
-# 2) GitCode access token (PAT) — the same credential `ag auth login` obtains.
-#    Get it via `ag auth login` (stored at ~/.config/ag-cli/token.json), or create
-#    one manually at GitCode → Settings → Access tokens. Write the PAT to the .env
-#    of the dsh working directory; the hosted MCP endpoint authenticates with it
-#    via the `Authorization: Bearer <PAT>` header.
-echo 'GITCODE_TOKEN=your-PAT' >> .env
+ag auth login
 ```
+
+That's it. No separate token setup for the MCP endpoint or the skills.
+
+## Authentication (unified)
+
+All three modules share **one AtomGit PAT** — the same credential `ag auth login` obtains (its OAuth token *is* a PAT):
+
+| Module | How it authenticates |
+| --- | --- |
+| `ag` CLI / skills | Read `~/.config/ag-cli/token.json` directly |
+| MCP endpoint (`mcp__gitcode__*`) | The plugin's `atomgitAuth` service resolves the token from the same ag credential file and sends it as `Authorization: Bearer <PAT>`; no user setup |
+
+Optional override: to use a different token (e.g. a manually created PAT from GitCode → Settings → Access tokens), set `GITCODE_TOKEN` in the `.env` of the dsh working directory — the plugin falls back to it when the ag credential file is absent.
 
 Install the bundle (run from the directory containing this package):
 
@@ -58,12 +65,13 @@ A patch replaces a row's whole `config`; users override by row id in their profi
 
 # Point at a different endpoint (e.g. a self-hosted MCP server):
 - id: mcp-gitcode
+  inject: [atomgitAuth]
   config:
     serverName: gitcode
     transport: streamable-http
     url: https://your-host/mcp
     headers:
-      Authorization: !!js '`Bearer ${process.env.GITCODE_TOKEN ?? ""}`'
+      Authorization: !!js '`Bearer ${ctx.atomgitAuth.token ?? ""}`'
 ```
 
 ## Syncing skills
