@@ -2,23 +2,23 @@
 #
 # 这一层给 dsh 组合注入两个行:
 #   - atomgit    : 插件本身,注册内置的六个 AtomGit 技能(来自 atomgit-skills 上游),
-#                  并在启动时检查 ag(AtomGit CLI)是否可用。
-#   - mcp-gitcode: 通过 @deepseek-ai/dsh-mcp-client 以 stdio 拉起 GitCode MCP server,
-#                  工具以 mcp__gitcode__* 原生形式暴露给模型。
+#                  并在启动时检查 ag(AtomGit CLI)与 GITCODE_TOKEN 是否就绪。
+#   - mcp-gitcode: 通过 @deepseek-ai/dsh-mcp-client 以 streamable-http 连接 AtomGit
+#                  平台托管的 MCP server(https://api.gitcode.com/mcp-server/v1/mcp),
+#                  工具以 mcp__gitcode__* 原生形式暴露给模型,无需用户本地启动任何服务。
 #
 # 用户可在自己的 profile cordis.patch.yml 或 --patch overlay 里按行 id 覆盖,例如:
-#   - 换 Docker 方式跑 MCP server:
-#       - id: mcp-gitcode
-#         config:
-#           serverName: gitcode
-#           transport: stdio
-#           command: docker
-#           args: ['run', '--rm', '-i', '-e', 'GITCODE_TOKEN', 'gitcode-mcp:local']
-#           env:
-#             GITCODE_TOKEN: !!js process.env.GITCODE_TOKEN
 #   - 完全禁用 MCP(只用技能 + ag):
 #       - id: mcp-gitcode
 #         disabled: true
+#   - 换一个端点(如自建 MCP server):
+#       - id: mcp-gitcode
+#         config:
+#           serverName: gitcode
+#           transport: streamable-http
+#           url: https://your-host/mcp
+#           headers:
+#             Authorization: !!js '`Bearer ${process.env.GITCODE_TOKEN ?? ""}`'
 #
 # 注意:patch 按行整体替换 config 而不是深合并;覆盖时须写全所需键。
 - insert:
@@ -29,8 +29,7 @@
       name: '@deepseek-ai/dsh-mcp-client'
       config:
         serverName: gitcode
-        transport: stdio
-        command: python
-        args: ['-m', 'gitcode_mcp']
-        env:
-          GITCODE_TOKEN: !!js (process.env.GITCODE_TOKEN ?? '')
+        transport: streamable-http
+        url: https://api.gitcode.com/mcp-server/v1/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.GITCODE_TOKEN ?? ""}`'
