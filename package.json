@@ -1,0 +1,33 @@
+{
+  "name": "dsh-atomgit",
+  "version": "0.1.0",
+  "description": "AtomGit plugin bundle for DeepSeek Harness: atomgit-skills workflows + ag CLI integration + GitCode MCP server tools",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync-skills": "bash scripts/sync-skills.sh"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "atomgit",
+    "gitcode",
+    "cordis",
+    "plugin",
+    "bundle"
+  ],
+  "license": "MulanPSL-2.0",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
