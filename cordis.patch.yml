@@ -3,24 +3,24 @@
 # 这一层给 dsh 组合注入两个行:
 #   - atomgit    : 插件本身,注册内置的六个 AtomGit 技能(来自 atomgit-skills 上游),
 #                  提供统一鉴权服务 atomgitAuth,并在启动时检查 ag 是否就绪。
-#   - mcp-gitcode: 通过 @deepseek-ai/dsh-mcp-client 以 streamable-http 连接 AtomGit
-#                  平台托管的 MCP server(https://api.gitcode.com/mcp-server/v1/mcp),
-#                  工具以 mcp__gitcode__* 原生形式暴露给模型,无需用户本地启动任何服务。
+#   - mcp-atomgit: 通过 @deepseek-ai/dsh-mcp-client 以 streamable-http 连接 AtomGit
+#                  平台托管的 MCP server(https://api.atomgit.com/mcp-server/v1/mcp),
+#                  工具以 mcp__atomgit__* 原生形式暴露给模型,无需用户本地启动任何服务。
 #
 # 统一鉴权:三个模块共用一个 AtomGit PAT(与 `ag auth login` 获取的令牌是同一个)。
 #   - ag CLI / 技能:直接读 ag 的凭据文件(~/.config/ag-cli/token.json)。
 #   - MCP:本行 inject atomgitAuth 服务并读取 ctx.atomgitAuth.token —— 插件优先从
-#     ag 凭据文件解析,回退到 GITCODE_TOKEN 环境变量,无需用户单独设置令牌。
+#     ag 凭据文件解析,回退到 ATOMGIT_TOKEN 环境变量,无需用户单独设置令牌。
 #
 # 用户可在自己的 profile cordis.patch.yml 或 --patch overlay 里按行 id 覆盖,例如:
 #   - 完全禁用 MCP(只用技能 + ag):
-#       - id: mcp-gitcode
+#       - id: mcp-atomgit
 #         disabled: true
 #   - 换一个端点(如自建 MCP server):
-#       - id: mcp-gitcode
+#       - id: mcp-atomgit
 #         inject: [atomgitAuth]
 #         config:
-#           serverName: gitcode
+#           serverName: atomgit
 #           transport: streamable-http
 #           url: https://your-host/mcp
 #           headers:
@@ -31,12 +31,12 @@
     - id: atomgit
       name: dsh-atomgit
 
-    - id: mcp-gitcode
+    - id: mcp-atomgit
       name: '@deepseek-ai/dsh-mcp-client'
       inject: [atomgitAuth]
       config:
-        serverName: gitcode
+        serverName: atomgit
         transport: streamable-http
-        url: https://api.gitcode.com/mcp-server/v1/mcp
+        url: https://api.atomgit.com/mcp-server/v1/mcp
         headers:
           Authorization: !!js '`Bearer ${ctx.atomgitAuth.token ?? ""}`'

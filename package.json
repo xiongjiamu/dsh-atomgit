@@ -1,7 +1,7 @@
 {
   "name": "dsh-atomgit",
   "version": "0.1.0",
-  "description": "AtomGit plugin bundle for DeepSeek Harness: atomgit-skills workflows + ag CLI integration + GitCode MCP server tools",
+  "description": "AtomGit plugin bundle for DeepSeek Harness: atomgit-skills workflows + ag CLI integration + AtomGit MCP server tools",
   "type": "module",
   "main": "lib/index.js",
   "files": [
@@ -19,7 +19,6 @@
     "deepseek-harness",
     "dsh",
     "atomgit",
-    "gitcode",
     "cordis",
     "plugin",
     "bundle"

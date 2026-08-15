@@ -16,7 +16,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 echo "cloning atomgit-skills @ ${REF} ..."
 git clone --quiet --depth 1 --branch "$REF" \
-  https://gitcode.com/hust-open-atom-club/atomgit-skills.git "$TMP/atomgit-skills"
+  https://atomgit.com/hust-open-atom-club/atomgit-skills.git "$TMP/atomgit-skills"
 
 SKILLS=(atomgit-plan-issues atomgit-implement-issue atomgit-review-pr \
         atomgit-merge-pr atomgit-publish-cli-release atomgit-mirror-to-github)

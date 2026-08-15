@@ -1,6 +1,6 @@
 ---
 name: atomgit-mirror-to-github
-description: Create, update, resume, and verify a GitHub mirror of an AtomGit repository, including only the main branch, tags, Git LFS objects, repository metadata, and optionally Releases and their assets. Use when asked to mirror, synchronize, migrate, back up, or copy an AtomGit or GitCode repository to GitHub.
+description: Create, update, resume, and verify a GitHub mirror of an AtomGit repository, including only the main branch, tags, Git LFS objects, repository metadata, and optionally Releases and their assets. Use when asked to mirror, synchronize, migrate, back up, or copy an AtomGit repository to GitHub.
 ---
 
 # Mirror AtomGit to GitHub
