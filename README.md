@@ -1,3 +1,5 @@
+
+
 # dsh-atomgit
 
 English | [中文](README.zh.md)
@@ -80,7 +82,7 @@ A patch replaces a row's whole `config`; users override by row id in their profi
 
 ```sh
 npm run sync-skills            # sync main
-npm run sync-skills -- v1.2.3  # sync a specific tag
+npm run sync-skills -- v1.2.3  # sync a specific ref (tag or commit)
 ```
 
 ## License
