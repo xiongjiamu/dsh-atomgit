@@ -1,4 +1,4 @@
-# `ag` PR merge commands
+# `ag-cli` PR merge commands
 
 The optional repository argument is `owner/repo`; omit it in an unambiguous
 AtomGit repository checkout. Use the installed command's `--help` as the source
@@ -7,24 +7,24 @@ of truth if it differs from this reference.
 ## Read-only preflight
 
 ```text
-ag auth status
-ag pr checks --help
-ag pr merge --help
-ag pr view [<owner>/<repo>] <number> [--json] [--web]
-ag pr issues [<owner>/<repo>] <number>
-ag pr comment view [<owner>/<repo>] <number>
-ag pr diff [<owner>/<repo>] <number>
-ag pr checks [<owner>/<repo>] <number>
-ag pr checks [<owner>/<repo>] <number> --watch [--interval <duration>]
-ag issue view [<owner>/<repo>] <issue-number> [--json] [--web]
-ag api /repos/<owner>/<repo>/pulls/<number>
+ag-cli auth status
+ag-cli pr checks --help
+ag-cli pr merge --help
+ag-cli pr view [<owner>/<repo>] <number> [--json] [--web]
+ag-cli pr issues [<owner>/<repo>] <number>
+ag-cli pr comment view [<owner>/<repo>] <number>
+ag-cli pr diff [<owner>/<repo>] <number>
+ag-cli pr checks [<owner>/<repo>] <number>
+ag-cli pr checks [<owner>/<repo>] <number> --watch [--interval <duration>]
+ag-cli issue view [<owner>/<repo>] <issue-number> [--json] [--web]
+ag-cli api /repos/<owner>/<repo>/pulls/<number>
 ```
 
 Use the API response to verify `state`, `merged`, `mergeable`, `head.sha`, `head.ref`, `head.repo.full_name`, and `base.ref`. Avoid printing or storing authentication tokens.
 
 ## Mandatory pipeline gate
 
-Run `ag pr checks` for every merge. The command first resolves the PR's current
+Run `ag-cli pr checks` for every merge. The command first resolves the PR's current
 head SHA and filters workflow runs to that exact commit:
 
 - exit zero means every observed current-head run is `COMPLETED` or `IGNORED`;
@@ -47,13 +47,13 @@ Short flags for checks are `-w` for `--watch` and `-i` for `--interval`.
 ## Merge
 
 ```text
-ag pr merge [<owner>/<repo>] <number>
-ag pr merge [<owner>/<repo>] <number> --squash
-ag pr merge [<owner>/<repo>] <number> --rebase
-ag pr merge [<owner>/<repo>] <number> --rebase --squash
-ag pr merge [<owner>/<repo>] <number> --subject <text> --body <text>
-ag pr merge [<owner>/<repo>] <number> --admin
-ag pr merge [<owner>/<repo>] <number> --delete-branch
+ag-cli pr merge [<owner>/<repo>] <number>
+ag-cli pr merge [<owner>/<repo>] <number> --squash
+ag-cli pr merge [<owner>/<repo>] <number> --rebase
+ag-cli pr merge [<owner>/<repo>] <number> --rebase --squash
+ag-cli pr merge [<owner>/<repo>] <number> --subject <text> --body <text>
+ag-cli pr merge [<owner>/<repo>] <number> --admin
+ag-cli pr merge [<owner>/<repo>] <number> --delete-branch
 ```
 
 Short flags are `-s` for `--squash`, `-r` for `--rebase`, `-t` for `--subject`, `-b` for `--body`, and `-d` for `--delete-branch`.
@@ -63,8 +63,8 @@ The current command performs the merge immediately and has no `--yes` flag or in
 ## Verification
 
 ```text
-ag api /repos/<owner>/<repo>/pulls/<number>
-ag api /repos/<head-owner>/<head-repo>/branches/<url-escaped-branch>
+ag-cli api /repos/<owner>/<repo>/pulls/<number>
+ag-cli api /repos/<head-owner>/<head-repo>/branches/<url-escaped-branch>
 ```
 
 Treat a missing branch as expected only when deletion was explicitly requested and the merge itself has already been independently verified.

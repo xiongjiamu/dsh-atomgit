@@ -1,11 +1,11 @@
 ---
 name: atomgit-plan-issues
-description: Analyze the current codebase for concrete missing features, incomplete implementations, defects, tests, and documentation, then draft or create deduplicated AtomGit issues with actionable scope and acceptance criteria. Use when asked to audit a repository, identify work that remains, build a backlog, or automatically create AtomGit issues from repository evidence using the ag CLI.
+description: Analyze the current codebase for concrete missing features, incomplete implementations, defects, tests, and documentation, then draft or create deduplicated AtomGit issues with actionable scope and acceptance criteria. Use when asked to audit a repository, identify work that remains, build a backlog, or automatically create AtomGit issues from repository evidence using the ag-cli CLI.
 ---
 
 # Plan AtomGit Issues
 
-Turn repository evidence into a small, prioritized set of independently actionable issues. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag`.
+Turn repository evidence into a small, prioritized set of independently actionable issues. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag-cli`.
 
 ## Workflow
 
@@ -18,7 +18,7 @@ Turn repository evidence into a small, prioritized set of independently actionab
    - Run safe static checks or tests when useful. Do not treat a failed dependency download as a product defect.
    - Trace each candidate to specific files, symbols, output, or reproducible behavior.
 3. Deduplicate against existing work.
-   - Run `ag issue list <owner>/<repo> --state all --limit 100`.
+   - Run `ag-cli issue list <owner>/<repo> --state all --limit 100`.
    - View likely matches before deciding that a new issue is needed.
    - Drop duplicates and candidates already implemented on the default branch.
 4. Rank and scope candidates.
@@ -32,7 +32,7 @@ Turn repository evidence into a small, prioritized set of independently actionab
    - a bounded implementation scope;
    - testable acceptance criteria;
    - relevant file paths without prescribing an unnecessarily rigid implementation.
-6. Create issues only when the user explicitly requested remote creation. Otherwise return the drafts for approval. Use one `ag issue create` call per accepted issue and record every returned issue number and URL.
+6. Create issues only when the user explicitly requested remote creation. Otherwise return the drafts for approval. Use one `ag-cli issue create` call per accepted issue and record every returned issue number and URL.
 7. Report created, skipped-as-duplicate, and deferred candidates separately.
 
 ## Quality Bar

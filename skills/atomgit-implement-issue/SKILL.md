@@ -1,18 +1,18 @@
 ---
 name: atomgit-implement-issue
-description: Read an AtomGit issue, inspect the local repository, implement the requested change, test it, commit it on a focused branch, push it, open an AtomGit pull request, and link the PR to the issue. Use when asked to fix, address, or implement an AtomGit issue end to end with code and a linked PR using ag and git.
+description: Read an AtomGit issue, inspect the local repository, implement the requested change, test it, commit it on a focused branch, push it, open an AtomGit pull request, and link the PR to the issue. Use when asked to fix, address, or implement an AtomGit issue end to end with code and a linked PR using ag-cli and git.
 ---
 
 # Implement an AtomGit Issue
 
-Deliver a verified, reviewable change for one issue. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag`.
+Deliver a verified, reviewable change for one issue. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag-cli`.
 
 ## Workflow
 
 1. Resolve inputs and preserve local work.
    - Read applicable `AGENTS.md` files.
    - Inspect `git status`, branch, remotes, and tracking configuration. Never overwrite unrelated changes.
-   - Resolve `<owner>/<repo>` and the issue number; run `ag issue view` and read issue comments when they may refine the requirements.
+   - Resolve `<owner>/<repo>` and the issue number; run `ag-cli issue view` and read issue comments when they may refine the requirements.
 2. Validate the issue.
    - Restate the observable outcome and acceptance criteria.
    - Locate the relevant implementation, tests, and documentation.
@@ -30,8 +30,8 @@ Deliver a verified, reviewable change for one issue. Read [references/ag-command
 7. Publish when the user's request includes submitting a PR.
    - Push the branch with `git push -u <remote> <branch>`.
    - Create the PR with a clear title and a body containing summary, test results, and `Related issue: #<number>`.
-   - Link it explicitly using `ag pr link-issues ... --issue <number>`; do not rely only on body keywords.
-   - Verify the link with `ag pr issues` and inspect the returned PR.
+   - Link it explicitly using `ag-cli pr link-issues ... --issue <number>`; do not rely only on body keywords.
+   - Verify the link with `ag-cli pr issues` and inspect the returned PR.
 8. Stop after PR submission unless the current user request separately and explicitly authorizes merging that specific PR. PR creation, implementation, submission, or a request to finish the issue does not imply merge authorization. For an authorized merge, complete this workflow first and then use `$atomgit-merge-pr` for the independent preflight and merge.
 9. Report the branch, commit, tests, PR URL/number, and linked issue. If publishing was not explicitly requested, stop after a verified local commit or patch and provide the exact remaining commands.
 
