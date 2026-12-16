@@ -31,7 +31,7 @@ before running release commands.
 
 1. Fully test the current version with local and real-account validation.
    - Build the current checkout and use that binary, never a previously installed
-     `ag`, for all functional checks.
+     `ag-cli`, for all functional checks.
    - Run the complete repository format, vet, unit, race, build, npm, packaging,
      archive, checksum, and snapshot checks described in the reference.
    - Derive a real-account test matrix from the current command tree and docs.
@@ -78,7 +78,7 @@ before running release commands.
      platform packages first and wait until each exact version is visible.
    - Publish the launcher only after all platform packages are visible. Confirm
      its optional dependencies select the package for the current OS and CPU.
-   - Install the exact launcher version in a temporary prefix, run `ag version`,
+   - Install the exact launcher version in a temporary prefix, run `ag-cli version`,
      compare it with the tag, and remove the prefix.
 
 6. Remind the user to notify downstream package maintainers.

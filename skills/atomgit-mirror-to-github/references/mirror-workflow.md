@@ -11,9 +11,9 @@ reference.
 | Other branches | No | None | Do not inspect, fetch, push, compare, or delete |
 | Tags | Yes | Git | Never replace a conflicting tag by default |
 | Git LFS | When detected | Git LFS | Transfer objects before refs |
-| Description/homepage | Inspect | `ag` and `gh` | Change only when requested |
+| Description/homepage | Inspect | `ag-cli` and `gh` | Change only when requested |
 | Visibility | Preserve | `gh repo create/edit` | Never make the mirror more public implicitly |
-| Releases | Optional | `ag release` and `gh release` | Copy explicit assets, not generated sources |
+| Releases | Optional | `ag-cli release` and `gh release` | Copy explicit assets, not generated sources |
 | Wiki | Optional | Separate Git repository | Not part of the main repository refs |
 | Issues/PRs/secrets/rules | No | Separate migration | Git mirroring cannot preserve these faithfully |
 
@@ -31,11 +31,11 @@ DESTINATION_URL=<github-git-url>
 Do not print URLs containing embedded credentials. Check tools and host state:
 
 ```text
-ag auth status
+ag-cli auth status
 gh auth status
 git --version
 git lfs version
-ag repo view [<owner>/<repo>] --json
+ag-cli repo view [<owner>/<repo>] --json
 gh repo view DESTINATION --json
 git ls-remote --symref SOURCE_URL HEAD
 git ls-remote SOURCE_URL refs/heads/main
@@ -142,16 +142,16 @@ branch protections, rulesets, and Pages settings are not Git data.
 ## Release migration
 
 Enumerate AtomGit Releases and their explicit `type=attach` assets. Use the
-current `ag release list/view/download` commands or structured `ag api` output
+current `ag-cli release list/view/download` commands or structured `ag-cli api` output
 instead of scraping a web page.
 
 Current command shapes are:
 
 ```text
-ag release list [<owner>/<repo>] [--limit <count>]
-ag release view [<owner>/<repo>] <tag>
-ag release download [<owner>/<repo>] <tag> <asset> --output <path> [--overwrite] [--timeout <duration>]
-ag api <relative-v5-endpoint> [--paginate]
+ag-cli release list [<owner>/<repo>] [--limit <count>]
+ag-cli release view [<owner>/<repo>] <tag>
+ag-cli release download [<owner>/<repo>] <tag> <asset> --output <path> [--overwrite] [--timeout <duration>]
+ag-cli api <relative-v5-endpoint> [--paginate]
 ```
 
 Short forms are `-L` for the release-list limit and `-o` for the download

@@ -28,9 +28,9 @@ before invoking Git or host-management commands.
 2. Inspect both hosts before writing.
    - Read applicable repository guidance and inspect local remotes when a
      checkout is available.
-   - Authenticate with `ag`, `gh`, Git, and Git LFS as required without
+   - Authenticate with `ag-cli`, `gh`, Git, and Git LFS as required without
      displaying credentials.
-   - Use `ag repo view --json` and `gh repo view --json` to compare visibility,
+   - Use `ag-cli repo view --json` and `gh repo view --json` to compare visibility,
      default branch, description, homepage, and archive state.
    - Inspect source and destination `main`, tags, LFS usage, submodules,
      workflows, releases, and release assets. Do not inventory other branches.

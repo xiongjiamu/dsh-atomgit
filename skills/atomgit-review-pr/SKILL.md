@@ -1,20 +1,20 @@
 ---
 name: atomgit-review-pr
-description: Review an AtomGit pull request by reading its metadata, linked issues, complete diff, relevant surrounding code, tests, current-head pipeline status, and existing discussion; identify concrete defects, report the result, and offer to publish a concise evidence-based PR comment with ag. Use when asked to inspect, analyze, review, or comment on an AtomGit PR.
+description: Review an AtomGit pull request by reading its metadata, linked issues, complete diff, relevant surrounding code, tests, current-head pipeline status, and existing discussion; identify concrete defects, report the result, and offer to publish a concise evidence-based PR comment with ag-cli. Use when asked to inspect, analyze, review, or comment on an AtomGit PR.
 ---
 
 # Review an AtomGit Pull Request
 
-Prioritize correctness findings over summaries. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag`.
+Prioritize correctness findings over summaries. Read [references/ag-commands.md](references/ag-commands.md) before invoking `ag-cli`.
 
 ## Workflow
 
 1. Establish scope.
    - Resolve `<owner>/<repo>` and PR number.
    - Read applicable `AGENTS.md` files and inspect the working tree without altering user changes.
-   - Run `ag pr view`, `ag pr issues`, `ag pr comment view`, and `ag pr diff`.
+   - Run `ag-cli pr view`, `ag-cli pr issues`, `ag-cli pr comment view`, and `ag-cli pr diff`.
 2. Understand intent.
-   - Read each linked issue with `ag issue view`.
+   - Read each linked issue with `ag-cli issue view`.
    - Identify claimed behavior, base/head branches, compatibility constraints, and existing reviewer discussion.
 3. Inspect the change in context.
    - Review every changed file and the complete diff.
@@ -23,7 +23,7 @@ Prioritize correctness findings over summaries. Read [references/ag-commands.md]
 4. Validate likely problems.
    - Check correctness, edge cases, security, error handling, concurrency, compatibility, API contracts, tests, and documentation drift.
    - Run focused read-only checks or tests where feasible.
-   - Run `ag pr checks` for the current PR head. Record successful, failed,
+   - Run `ag-cli pr checks` for the current PR head. Record successful, failed,
      canceled, pending, missing, or inaccessible pipeline state separately from
      code-review findings; do not infer repository required-check policy from
      the command.
@@ -34,7 +34,7 @@ Prioritize correctness findings over summaries. Read [references/ag-commands.md]
    - Explain user or system impact.
    - Suggest a direction, not a full rewrite, unless a precise fix is essential.
    - Omit praise, style nits, and speculative concerns from defect comments.
-6. Prepare a concise, publishable review body. Because `ag pr comment create`
+6. Prepare a concise, publishable review body. Because `ag-cli pr comment create`
    creates a general PR comment rather than a line-thread API, include paths and
    line numbers for findings and use `--body-file` for multiline content.
 7. Return a concise review summary even when there are no findings. Distinguish

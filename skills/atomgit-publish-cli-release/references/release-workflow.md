@@ -38,7 +38,7 @@ Run from the `atomgit-cli` repository:
 git status --short --branch
 git remote -v
 git fetch <atomgit-remote> --tags --prune
-ag auth status
+ag-cli auth status
 npm whoami
 go version
 node --version
@@ -50,9 +50,9 @@ Read `AGENTS.md`, `README.md`, `CHANGELOG.md`, `docs/releasing.md`, `Makefile`,
 manager manifest generator. Inspect live help:
 
 ```text
-ag release --help
-ag release create --help
-ag release upload --help
+ag-cli release --help
+ag-cli release create --help
+ag-cli release upload --help
 npm publish --help
 ```
 
@@ -68,7 +68,7 @@ Check remote state before writing:
 
 ```text
 git ls-remote --tags <atomgit-remote> refs/tags/vX.Y.Z
-ag release view hust-open-atom-club/atomgit-cli vX.Y.Z
+ag-cli release view hust-open-atom-club/atomgit-cli vX.Y.Z
 npm view @hust-open-atom-club/atomgit-cli@X.Y.Z version
 ```
 
@@ -89,7 +89,7 @@ test -z "$(gofmt -l .)"
 go vet ./...
 go test ./...
 go test -race ./...
-go build -trimpath -o <temporary-directory>/ag ./cmd/ag
+go build -trimpath -o <temporary-directory>/ag-cli ./cmd/ag-cli
 npm test
 make release-snapshot VERSION=v<current-version>
 ```
@@ -127,7 +127,7 @@ After all current-version tests pass, identify the changelog comparison range:
 
 ```text
 notes_head=$(git rev-parse HEAD)
-ag release list hust-open-atom-club/atomgit-cli --limit 100
+ag-cli release list hust-open-atom-club/atomgit-cli --limit 100
 git merge-base --is-ancestor <previous-release-tag> "$notes_head"
 git log --first-parent --reverse --format=fuller <previous-release-tag>.."$notes_head"
 git diff --stat <previous-release-tag>.."$notes_head"
@@ -205,7 +205,7 @@ test -z "$(gofmt -l .)"
 go test -race ./...
 go test ./...
 go vet ./...
-go build ./cmd/ag
+go build ./cmd/ag-cli
 npm test
 make release-snapshot VERSION=vX.Y.Z
 ```
@@ -247,7 +247,7 @@ The root also contains `package-managers/` with fifteen managed archives,
 `dist/vX.Y.Z/npm/` directory must contain eight `.tgz` files plus
 `checksums.txt`. Verify all three checksum manifests with `sha256sum -c` on
 Linux or `shasum -a 256 -c` on macOS. Inspect every archive for the expected
-`ag` or `ag.exe` path and reject absolute paths or `..` traversal entries.
+`ag-cli` or `ag-cli.exe` path and reject absolute paths or `..` traversal entries.
 
 ## AtomGit publication
 
@@ -263,9 +263,9 @@ The underlying equivalent creates metadata with the changelog-derived notes
 file and exact target commit:
 
 ```text
-ag release create hust-open-atom-club/atomgit-cli vX.Y.Z --name "vX.Y.Z" --body-file <notes-file> --target <commit>
-ag release upload hust-open-atom-club/atomgit-cli vX.Y.Z <file> [--name <asset-name>] [--skip-existing | --overwrite] [--timeout <duration>]
-ag release view hust-open-atom-club/atomgit-cli vX.Y.Z
+ag-cli release create hust-open-atom-club/atomgit-cli vX.Y.Z --name "vX.Y.Z" --body-file <notes-file> --target <commit>
+ag-cli release upload hust-open-atom-club/atomgit-cli vX.Y.Z <file> [--name <asset-name>] [--skip-existing | --overwrite] [--timeout <duration>]
+ag-cli release view hust-open-atom-club/atomgit-cli vX.Y.Z
 ```
 
 Add `--prerelease` when requested. Upload each file printed by
@@ -277,7 +277,7 @@ conflict resolution.
 Short forms are `-n` for release or asset name, `-b` for body, `-F` for body
 file, and `-L` for the release-list limit.
 
-Read back with `ag release view`. When structured verification is needed, use
+Read back with `ag-cli release view`. When structured verification is needed, use
 the authenticated generic API command against the documented release endpoint
 instead of parsing presentation text.
 
@@ -298,7 +298,7 @@ on any uncertainty rather than attempting replacement.
 
 After the launcher is visible, install its exact version into a temporary
 prefix on the current platform. Confirm the selected optional dependency matches
-the current OS and CPU and that `ag version` reports the exact tag.
+the current OS and CPU and that `ag-cli version` reports the exact tag.
 
 ## Downstream maintainer reminder
 
@@ -330,9 +330,9 @@ wait for downstream packaging or treat its acceptance as a release blocker.
   printed by the release build.
 - Confirm the Release body is derived from the committed `CHANGELOG.md` stanza.
 - Download each checksum manifest and one compatible archive from AtomGit;
-  verify the archive and run `ag version`.
+  verify the archive and run `ag-cli version`.
 - Install `@hust-open-atom-club/atomgit-cli@X.Y.Z` into a temporary npm prefix
-  and run its `ag version`.
+  and run its `ag-cli version`.
 - Return the AtomGit URL, all npm package versions, commit, tag, real-account
   test checklist and cleanup status, and the downstream maintainer reminder.
 
